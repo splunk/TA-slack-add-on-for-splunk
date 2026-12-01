@@ -95,7 +95,11 @@
                     "type": "loggingTab"
                 },
                 {
-                    "type": "proxyTab"
+                    "type": "proxyTab",
+                    "proxy_type": true,
+                    "username": true,
+                    "password": true,
+                    "dns_resolution": true
                 }
             ],
             "title": "Configuration",
