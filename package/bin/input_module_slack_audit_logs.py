@@ -5,6 +5,7 @@ import time
 import datetime
 import calendar
 import json
+from urllib.parse import quote
 import slack_audit_logs_constants as constants
 import requests
 
@@ -69,12 +70,13 @@ def get_proxy(helper):
     proxies = {}
 
     if(proxy):
-        proxy_url = "%s://%s:%s" % (proxy["proxy_type"],
+        proxy_type = proxy.get("proxy_type") or "http"
+        proxy_url = "%s://%s:%s" % (proxy_type,
                                     proxy["proxy_url"], proxy["proxy_port"])
 
-        if(proxy["proxy_username"] and proxy["proxy_password"]):
-            proxy_url = "%s://%s:%s@%s:%s" % (proxy["proxy_type"], proxy["proxy_username"],
-                                              proxy["proxy_password"], proxy["proxy_url"], proxy["proxy_port"])
+        if(proxy.get("proxy_username") and proxy.get("proxy_password")):
+            proxy_url = "%s://%s:%s@%s:%s" % (proxy_type, quote(proxy["proxy_username"], safe=""),
+                                              quote(proxy["proxy_password"], safe=""), proxy["proxy_url"], proxy["proxy_port"])
 
         proxies = {
             "http": proxy_url,
